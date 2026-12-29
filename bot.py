@@ -2,7 +2,7 @@
 
 START_TAG = "<<<RUN>>>"
 END_TAG = "<<<END>>>"
-WORK_DIR = r"C:\Users\win11\Documents\ai-bot"
+WORK_DIR = r"C:\Users\win11\Documents\ai-bot-python"
 
 def run_code(code):
     os.makedirs(WORK_DIR, exist_ok=True)
@@ -35,7 +35,8 @@ def main():
                 res = []
                 for c in ms:
                     c = c.strip()
-                    if not c: continue
+                    if not c:
+                        continue
                     print("▶ اجرا:", c)
                     o = run_code(c)
                     print("📤 خروجی:", o)
@@ -48,4 +49,8 @@ def main():
         time.sleep(0.5)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nمتوقف شد 👋")
+        sys.exit(0)
