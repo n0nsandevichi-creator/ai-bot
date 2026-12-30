@@ -46,7 +46,7 @@ def main():
                     pyperclip.copy(final)
                     last = final
                     print("✅ نتیجه در کلیپ‌بورد کپی شد.")
-        time.sleep(0.5)
+        time.sleep(0.3)
 
 if __name__ == "__main__":
     try:
